@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171316">
+<meta name="description" content="The Making of You — your 2027 personal mission tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>The Making of You — 2027</title>
+<style>
+:root{--bg:#111014;--panel:#1b171b;--panel2:#241d22;--line:#3a2c33;--gold:#c5a36b;--gold2:#e0c18a;--burg:#642b3d;--text:#f1e9df;--muted:#ad9fa1;--green:#8da58a;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#442332 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:88px}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{padding:22px 18px 14px;max-width:760px;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800}
+h1{font-size:clamp(32px,9vw,54px);line-height:.98;letter-spacing:-1.8px;margin:24px 0 10px;font-weight:850}
+h1 span{color:var(--gold)}.sub{color:var(--muted);margin:0;max-width:390px}
+main{max-width:760px;margin:auto;padding:0 14px}
+.hero{border:1px solid var(--line);border-radius:24px;padding:20px;background:linear-gradient(135deg,#281d24,#171519 68%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #8e6d4a33;border-radius:50%;right:-85px;top:-90px;box-shadow:0 0 0 24px #8e6d4a0d,0 0 0 50px #8e6d4a08}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:800}
+.quote{font-family:Georgia,serif;font-size:21px;line-height:1.25;max-width:360px;margin:13px 0 18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#120f12a8;border:1px solid #4c3940;border-radius:15px;padding:13px}
+.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:23px;color:var(--gold2);margin-top:3px}
+.section{margin:23px 0}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+h2{font-size:17px;margin:0;letter-spacing:.2px}.hint{color:var(--muted);font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin:10px 0}
+.progress{height:8px;background:#382d33;border-radius:20px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--burg),var(--gold));border-radius:20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+input,textarea,select{background:#120f12;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;width:100%;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+label{font-size:12px;color:var(--muted);display:block;margin:9px 0 5px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:12px}
+.btn.primary{background:linear-gradient(135deg,#754052,#4a2634);border-color:#966276;color:#fff}
+.btn.gold{background:#c5a36b;color:#171316;border-color:#c5a36b;font-weight:750}
+.btn.small{font-size:12px;padding:7px 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mission{display:flex;gap:12px;align-items:flex-start}.num{color:var(--gold);font-weight:800;font-size:12px;padding-top:3px}
+.mission h3{font-size:14px;margin:0 0 2px}.mission p{font-size:12px;color:var(--muted);margin:0}
+.pill{font-size:10px;color:var(--gold2);border:1px solid #755747;border-radius:30px;padding:3px 8px;white-space:nowrap}
+.checklist{display:grid;gap:8px}.check{display:flex;gap:10px;align-items:center;background:#151216;padding:10px;border-radius:11px;border:1px solid #30252b}
+.check input{width:18px;height:18px;accent-color:var(--gold)}.check span{flex:1}
+textarea{min-height:105px;resize:vertical}
+nav{position:fixed;bottom:0;left:0;right:0;background:#171316f2;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px 5px max(8px,env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:10px;padding:7px 9px;min-width:54px;border-radius:10px}
+nav button b{display:block;font-size:18px;font-weight:500}nav button.active{color:var(--gold2);background:#34232b}
+.page{display:none}.page.active{display:block}
+.goalrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.milestone{border-left:2px solid var(--gold);padding:2px 0 12px 13px;margin-left:5px}
+.milestone strong{font-size:13px}.milestone small{display:block;color:var(--muted)}
+footer{text-align:center;color:#766b70;font-size:10px;padding:25px 0}
+@media(min-width:600px){main{padding:0 20px}.grid2{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topline"><span>PERSONAL MISSION / 2027</span><span>01 — 08</span></div>
+ <h1>THE MAKING<br><span>OF YOU.</span></h1>
+ <p class="sub">Build with intention. Stay grounded. Keep moving forward.</p>
+</header>
+<main>
+ <section id="dashboard" class="page active">
+  <div class="hero">
+   <div class="eyebrow">YOUR YEAR. YOUR RESPONSIBILITY.</div>
+   <div class="quote">“Small steps, repeated with purpose, build a different life.”</div>
+   <div class="stats">
+    <div class="stat"><small>SAVINGS PROGRESS</small><strong id="heroSavings">R0</strong><small>of R100,000</small></div>
+    <div class="stat"><small>MISSIONS IN MOTION</small><strong id="missionCount">0 / 8</strong><small>Keep showing up</small></div>
+   </div>
+  </div>
+  <div class="section">
+   <div class="section-head"><h2>Financial mission</h2><span class="pill">R100K TARGET</span></div>
+   <div class="card">
+    <div class="row"><span class="muted">Total savings</span><strong id="savingsText">R0</strong></div>
+    <div class="progress"><i id="savingsBar" style="width:0%"></i></div>
+    <div class="row hint"><span id="savingsPct">0% complete</span><span id="savingsLeft">R100,000 to go</span></div>
+   </div>
+  </div>
+  <div class="section">
+   <div class="section-head"><h2>Today's Salah</h2><span class="hint" id="prayerCount">0 of 5</span></div>
+   <div class="card checklist" id="dashPrayers"></div>
+  </div>
+  <div class="section">
+   <div class="section-head"><h2>Your eight missions</h2><span class="hint">2027 overview</span></div>
+   <div id="dashMissions"></div>
+  </div>
+ </section>
+ <section id="missions" class="page">
+  <div class="section-head"><h2>Mission control</h2><span class="hint">Edit your targets</span></div>
+  <div id="missionEditor"></div>
+ </section>
+ <section id="faith" class="page">
+  <div class="section-head"><h2>Faith & self-discipline</h2><span class="hint">Daily practice</span></div>
+  <div class="card">
+   <h2>Five daily prayers</h2><p class="hint">A fresh checklist for each calendar day.</p>
+   <div id="faithPrayers" class="checklist"></div>
+  </div>
+  <div class="card">
+   <h2>Daily habits</h2><p class="hint">Gentle accountability, not perfection.</p>
+   <div id="habitList" class="checklist"></div>
+  </div>
+  <div class="card">
+   <h2>Umrah fund</h2>
+   <label for="umrahSaved">Amount saved towards Umrah (R)</label>
+   <input id="umrahSaved" type="number" min="0" inputmode="decimal" placeholder="0">
+   <label for="umrahTarget">Your estimated Umrah budget (R)</label>
+   <input id="umrahTarget" type="number" min="0" inputmode="decimal" placeholder="Set your target">
+   <div class="progress"><i id="umrahBar" style="width:0%"></i></div>
+   <div class="hint" id="umrahPct">Set a target to track your progress.</div>
+  </div>
+ </section>
+ <section id="money" class="page">
+  <div class="section-head"><h2>Money tracker</h2><span class="pill">LOCAL ONLY</span></div>
+  <div class="card">
+   <div class="eyebrow">2027 SAVINGS GOAL</div><div style="font-size:30px;color:var(--gold2);font-weight:800" id="moneyTotal">R0</div>
+   <div class="progress"><i id="moneyBar" style="width:0%"></i></div>
+   <label for="savingsInput">Current total savings (R)</label><input id="savingsInput" type="number" min="0" inputmode="decimal" placeholder="Enter your balance">
+   <label for="savingsGoal">Savings goal (R)</label><input id="savingsGoal" type="number" min="1" inputmode="decimal" value="100000">
+   <p class="hint" id="monthlyHint">Your monthly pace will appear here.</p>
+   <button class="btn primary" id="saveMoney">Save money goals</button>
+  </div>
+  <div class="card"><h2>Milestones</h2><p class="hint">Celebrate each step without losing sight of the bigger goal.</p><div id="milestones"></div></div>
+ </section>
+ <section id="journal" class="page">
+  <div class="section-head"><h2>Daily journal</h2><span class="hint" id="todayLabel"></span></div>
+  <div class="card">
+   <label for="journalWins">What went well today?</label><textarea id="journalWins" placeholder="Record your wins, however small..."></textarea>
+   <label for="journalLearn">What did I learn?</label><textarea id="journalLearn" placeholder="A lesson, a challenge, a moment of gratitude..."></textarea>
+   <label for="journalNext">What matters tomorrow?</label><textarea id="journalNext" placeholder="Choose one meaningful next step..."></textarea>
+   <button class="btn primary" id="saveJournal">Save today's entry</button>
+   <p class="hint" id="journalStatus" aria-live="polite"></p>
+  </div>
+  <div class="card"><h2>Privacy note</h2><p class="hint">Your entries stay in this browser on this device. Clearing browser data may erase them. This first version does not sync to other devices.</p></div>
+ </section>
+ <footer>THE MAKING OF YOU · 2027<br>Progress over perfection.</footer>
+</main>
+<nav aria-label="Main navigation">
+ <button class="active" data-page="dashboard"><b>⌂</b>Home</button>
+ <button data-page="missions"><b>◇</b>Missions</button>
+ <button data-page="faith"><b>☾</b>Faith</button>
+ <button data-page="money"><b>₨</b>Money</button>
+ <button data-page="journal"><b>▤</b>Journal</button>
+</nav>
+<script>
+const KEY='makingOfYou2027_v1';
+const defaults={
+ savings:0,savingsGoal:100000,umrahSaved:0,umrahTarget:0,
+ prayers:[false,false,false,false,false],
+ habits:[false,false,false,false],
+ habitNames:['Practised self-control and guarded my attention','Made time for family','Moved my body or completed planned activity','Worked on a meaningful goal'],
+ missions:[
+  {title:'Financial freedom',detail:'Reach R100,000 in savings.',target:'R100,000 savings',status:'Not started'},
+  {title:'Self-control',detail:'Build healthier boundaries, discipline and focus.',target:'Daily intentional choices',status:'Not started'},
+  {title:'Umrah',detail:'Prepare spiritually and financially for the journey.',target:'Fund and plan Umrah',status:'Not started'},
+  {title:'Build a business',detail:'Create something useful and serve real customers.',target:'Launch a first offer',status:'Not started'},
+  {title:'Family',detail:'Strengthen relationships through time, care and respect.',target:'Consistent quality time',status:'Not started'},
+  {title:'Build strength',detail:'Train consistently and support healthy development.',target:'Sustainable strength routine',status:'Not started'},
+  {title:'Improve fitness',detail:'Build stamina, mobility and overall fitness.',target:'Consistent fitness routine',status:'Not started'},
+  {title:'Five daily prayers',detail:'Work towards consistency with all five daily prayers.',target:'Five prayers each day',status:'Not started'}
+ ],
+ journal:{}
+};
+let data;
+try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(e){data=structuredClone(defaults)}
+const $=id=>document.getElementById(id);
+const money=n=>'R'+(Number(n)||0).toLocaleString('en-ZA',{maximumFractionDigits:0});
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function today(){return new Date().toISOString().slice(0,10)}
+function render(){
+ const goal=Math.max(1,Number(data.savingsGoal)||100000), saved=Math.max(0,Number(data.savings)||0), pct=Math.min(100,saved/goal*100);
+ $('heroSavings').textContent=money(saved);$('savingsText').textContent=money(saved);$('savingsPct').textContent=pct.toFixed(1)+'% complete';$('savingsLeft').textContent=money(Math.max(0,goal-saved))+' to go';$('savingsBar').style.width=pct+'%';
+ $('missionCount').textContent=data.missions.filter(m=>m.status!=='Not started').length+' / 8';
+ $('moneyTotal').textContent=money(saved);$('moneyBar').style.width=pct+'%';$('savingsInput').value=data.savings;$('savingsGoal').value=data.savingsGoal;
+ const remaining=Math.max(0,goal-saved);$('monthlyHint').textContent='To reach your goal by 31 Dec 2027, plan for about '+money(remaining/12)+' per month if starting at the beginning of the year. Adjust for your actual start date.';
+ $('dashPrayers').innerHTML='';$('faithPrayers').innerHTML='';
+ ['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach((p,i)=>{
+  const checked=!!data.prayers[i];const html=`<label class="check"><input type="checkbox" data-prayer="${i}" ${checked?'checked':''}><span>${p}</span></label>`;
+  $('dashPrayers').insertAdjacentHTML('beforeend',html);$('faithPrayers').insertAdjacentHTML('beforeend',html);
+ });
+ $('prayerCount').textContent=data.prayers.filter(Boolean).length+' of 5';
+ document.querySelectorAll('[data-prayer]').forEach(el=>el.addEventListener('change',e=>{data.prayers[+e.target.dataset.prayer]=e.target.checked;persist()}));
+ $('habitList').innerHTML=data.habitNames.map((h,i)=>`<label class="check"><input type="checkbox" data-habit="${i}" ${data.habits[i]?'checked':''}><span>${h}</span></label>`).join('');
+ document.querySelectorAll('[data-habit]').forEach(el=>el.addEventListener('change',e=>{data.habits[+e.target.dataset.habit]=e.target.checked;persist()}));
+ $('dashMissions').innerHTML=data.missions.map((m,i)=>`<div class="card mission"><span class="num">0${i+1}</span><div style="flex:1"><h3>${esc(m.title)}</h3><p>${esc(m.detail)}</p></div><span class="pill">${esc(m.status)}</span></div>`).join('');
+ $('missionEditor').innerHTML=data.missions.map((m,i)=>`<div class="card"><div class="row"><span class="num">0${i+1}</span><span class="pill">${esc(m.status)}</span></div><label>Mission name</label><input data-mission-title="${i}" value="${attr(m.title)}"><label>Your goal</label><input data-mission-target="${i}" value="${attr(m.target)}"><label>Notes</label><textarea data-mission-detail="${i}">${esc(m.detail)}</textarea><label>Status</label><select data-mission-status="${i}">${['Not started','In progress','Building consistency','Achieved'].map(s=>`<option ${m.status===s?'selected':''}>${s}</option>`).join('')}</select><button class="btn small primary" data-save-mission="${i}">Save mission</button></div>`).join('');
+ document.querySelectorAll('[data-save-mission]').forEach(b=>b.onclick=()=>{let i=+b.dataset.saveMission;data.missions[i].title=document.querySelector(`[data-mission-title="${i}"]`).value;data.missions[i].target=document.querySelector(`[data-mission-target="${i}"]`).value;data.missions[i].detail=document.querySelector(`[data-mission-detail="${i}"]`).value;data.missions[i].status=document.querySelector(`[data-mission-status="${i}"]`).value;persist()});
+ $('umrahSaved').value=data.umrahSaved||'';$('umrahTarget').value=data.umrahTarget||'';
+ const ut=Number(data.umrahTarget)||0,up=ut?Math.min(100,(Number(data.umrahSaved)||0)/ut*100):0;$('umrahBar').style.width=up+'%';$('umrahPct').textContent=ut?money(data.umrahSaved)+' of '+money(ut)+' · '+up.toFixed(1)+'%':'Set a target to track your progress.';
+ const marks=[10,25,50,75,100];$('milestones').innerHTML=marks.map(n=>`<div class="milestone"><strong>${n}% · ${money(goal*n/100)}</strong><small>${saved>=goal*n/100?'Milestone reached':'Ahead of you — keep going'}</small></div>`).join('');
+ $('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const entry=data.journal[today()]||{};$('journalWins').value=entry.wins||'';$('journalLearn').value=entry.learn||'';$('journalNext').value=entry.next||'';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function attr(s){return esc(s)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===b.dataset.page));window.scrollTo(0,0)}));
+$('saveMoney').onclick=()=>{data.savings=Math.max(0,Number($('savingsInput').value)||0);data.savingsGoal=Math.max(1,Number($('savingsGoal').value)||100000);persist()};
+$('umrahSaved').onchange=e=>{data.umrahSaved=Math.max(0,Number(e.target.value)||0);persist()};
+$('umrahTarget').onchange=e=>{data.umrahTarget=Math.max(0,Number(e.target.value)||0);persist()};
+$('saveJournal').onclick=()=>{data.journal[today()]={wins:$('journalWins').value,learn:$('journalLearn').value,next:$('journalNext').value};localStorage.setItem(KEY,JSON.stringify(data));$('journalStatus').textContent='Saved on this device.'};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
